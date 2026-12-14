@@ -1,0 +1,4 @@
+torch==2.5.1
+transformers>=4.45,<5
+accelerate>=1.0,<2
+PyYAML>=6.0,<7

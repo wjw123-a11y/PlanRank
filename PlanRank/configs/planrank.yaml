@@ -1,0 +1,85 @@
+seed: 42
+model:
+  backbone: Qwen/Qwen2.5-7B-Instruct
+  backbone_dtype: bfloat16
+  backbone_device_map: auto
+  freeze_backbone: true
+  semantic_max_length: 512
+  semantic_batch_size: 8
+  semantic_cache_size: 8192
+  hidden_dim: 256
+  graph_layers: 4
+  attention_heads: 8
+  feedforward_dim: 1024
+  dropout: 0.1
+  device: auto
+planning:
+  beam_width: 8
+  max_edit_depth: 12
+  max_vertices: 64
+  edit_proposals_per_state: 16
+  search_operation_budget: 100
+  costbench_tool_budget: 20
+  max_transitions: 2048
+  edit_costs:
+    insert: 1.0
+    branch: 1.0
+    merge: 1.0
+    repair: 1.0
+    commit: 1.0
+resources:
+  budget:
+    retrieval: 100
+    ranking: 100
+    editing: 100
+    interaction: 100
+  normalization:
+    retrieval: 100
+    ranking: 100
+    editing: 100
+    interaction: 100
+  cache_hit_cost:
+    retrieval: 0
+    ranking: 0
+    editing: 0
+    interaction: 0
+reward:
+  completion: 1.0
+  progress: 0.35
+  relevance: 0.2
+  cost: 0.1
+ppo:
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_epsilon: 0.2
+  actor_learning_rate: 0.0003
+  critic_learning_rate: 0.0001
+  weight_decay: 0.0001
+  rollout_batch_size: 2048
+  minibatch_size: 256
+  epochs: 4
+  max_grad_norm: 0.5
+  optimizer: AdamW
+  normalize_advantage: false
+runtime:
+  python: 3.11.9
+  pytorch: 2.5.1
+  cuda: '12.4'
+  gpus: 2
+  gpu_model: A100
+  gpu_memory_gb: 80
+  shopping_gpu_hours: 96
+  costbench_gpu_hours: 32
+datasets:
+  webshop:
+    train: 10587
+    validation: 1000
+    test: 500
+    demonstrations: 1012
+  webmall:
+    test: 91
+  ecomagentbench:
+    test: 662
+  costbench:
+    train: 1902
+    test: 381
